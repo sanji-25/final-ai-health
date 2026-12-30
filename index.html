@@ -3,24 +3,72 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- TODO: Set the document title to the name of your application -->
-    <title>Lovable App</title>
-    <meta name="description" content="Lovable Generated Project" />
-    <meta name="author" content="Lovable" />
+    <title>HealthAI · Symptom checker</title>
+    <meta name="description" content="Review symptoms and keep track of your questions." />
 
-    <!-- TODO: Update og:title to match your application name -->
-    <meta property="og:title" content="Lovable App" />
-    <meta property="og:description" content="Lovable Generated Project" />
+    <meta property="og:title" content="HealthAI · Symptom checker" />
+    <meta property="og:description" content="Review symptoms and keep track of your questions." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+  <style>
+      * { box-sizing:border-box; }
+      body { margin:0; }
+      .launch {
+        --ink:#102f37; --accent:#00645f;
+        color:var(--ink); font: 1rem/1.6 system-ui,sans-serif;
+        min-height:100vh; min-height:100svh; display:grid; place-items:center;
+        background:radial-gradient(ellipse at 72% 34%,#d5efed,transparent 58%),#f5fafb;
+        padding:24px;
+      }
+      .launch article { width:min(100%,58rem); display:grid; grid-template-columns:7fr 5fr; gap:32px; align-items:center; }
+      .launch h1 { font-size:clamp(2.25rem,5.6vw,4.5rem); line-height:1.06; letter-spacing:-.05em; margin:16px 0 24px; text-wrap:balance; }
+      .launch strong { font-size:1.125rem; color:var(--accent); }
+      .launch p { max-width:44ch; margin:0 0 24px; }
+      .launch a { display:inline-block; border-radius:12px; padding:12px 20px; font-weight:650; text-decoration:none; background:var(--accent); color:white; }
+      .launch a:focus-visible { outline:3px solid var(--ink); outline-offset:4px; }
+      .launch svg { width:100%; color:var(--accent); }
+      @media(max-width:680px) {
+        .launch article { grid-template-columns:1fr; gap:16px; }
+        .launch svg { grid-row:1; max-width:144px; }
+      }
+      @media(prefers-reduced-motion:no-preference) {
+        .launch a { transition:transform .2s; }
+        .launch a:hover { transform:translateY(-2px); }
+        .launch svg { animation:arrive .5s ease-out; }
+        @keyframes arrive { from { opacity:0; transform:translateY(12px); } }
+      }
+    </style>
   </head>
 
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root">
+      <main class="launch">
+        <article>
+          <div>
+            <strong>HealthAI</strong>
+            <h1>Symptom checker</h1>
+            <p role="status" id="launch-state">This copy is missing the application files. The symptom checker is unavailable.</p>
+            <a href="https://github.com/sanji-25/final-ai-health">View project on GitHub ↗</a>
+          </div>
+          <svg viewBox="0 0 320 320" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="160" cy="160" r="155" opacity=".18"/>
+            <circle cx="160" cy="160" r="130" stroke-width="8" stroke-dasharray="1 7" opacity=".48"/>
+            <circle cx="160" cy="160" r="103" fill="currentColor" fill-opacity=".06" stroke-opacity=".3"/>
+            <path stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="M86 160h39l19-45 30 90 17-45h43"/>
+          </svg>
+        </article>
+      </main>
+    </div>
+    <script type="module">
+      const entry = import.meta.glob('./src/main.tsx')['./src/main.tsx'];
+      if (entry) {
+        const status = document.getElementById('launch-state');
+        status.textContent = 'Loading HealthAI…';
+        entry().catch(() => {
+          status.textContent = 'The application could not load. Check your connection and reload the page.';
+        });
+      }
+    </script>
   </body>
 </html>
